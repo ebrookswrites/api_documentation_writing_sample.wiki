@@ -24,4 +24,11 @@ What are the responses you can expect...
 
 What you can expect to do with this API
 As a developer using this API can
-- Check balance of the credit card 
+- Check the balance of a credit card 
+### You can use the Balance request to find out the available balance on a credit card
+
+Get operation is only available for this request
+End point for this operation
+
+`{{baseUrl}}/v1/balance`
+
