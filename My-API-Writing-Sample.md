@@ -1,5 +1,3 @@
-# Sample Stripe API Documentation  
-
 ## About This Sample  
 
 This document serves as a **technical writing portfolio sample** for E. Brooks, demonstrating the ability to create clear and structured API documentation.  
@@ -17,7 +15,8 @@ For official documentation, visit [Stripe API Docs](https://stripe.com/docs/api)
 # **Sample Stripe API Documentation**
 
 ## Introduction to the Stripe API
-The Stripe API is a payment processing platform that enables businesses to handle online transactions securely and efficiently. It provides a seamless way to integrate payment services into websites and applications.
+The Stripe API is a payment processing platform that enables businesses to handle online transactions securely and efficiently. 
+It provides a seamless way to integrate payment services into websites and applications.
 
 ### Key Features
 * RESTful Architecture – Built on REST principles, ensuring a predictable and consistent API experience.
@@ -31,35 +30,30 @@ The Stripe API is a payment processing platform that enables businesses to handl
 ## **How to Connect to the Stripe API**
 
 ### 1. Create an Account
-- Register for an account on [Stripe](https://www.stripe.com).
-- Log in to your **Stripe Dashboard**.
+* Register for an account on [Stripe](https://www.stripe.com).
+* Log in to your **Stripe Dashboard**.
 
 ### 2. Base URL
-All API requests should be sent to: https://api.stripe.com
-
-
+* All API requests should be sent to: https://api.stripe.com
 
 ## **Authentication**
-
-Stripe API uses **Bearer Token Authentication** to authorize requests. You must include your API key in the request header.
+Stripe API uses **Bearer Token Authentication** to authorize requests. 
+Include your API key in the request header.
 
 ### API Key Location:
 1. Log in to the **Stripe Dashboard**.
 2. Navigate to **Developers > API Keys**.
 3. Copy either:
-   - **Publishable Key** (used in frontend implementations)
-   - **Secret Key** (used for backend requests in Test or Live mode)
+> * **Publishable Key** (used in frontend implementations)
+> * **Secret Key** (used for backend requests in Test or Live mode)
 
 To authenticate your request, include your **Secret Key** as a Bearer Token in the `Authorization` header.
 
-
 ## **Error Handling**
-
 The Stripe API follows standard HTTP status codes to indicate the success or failure of a request:
-
-- **`2xx Success`** – The request was successful.
-- **`4xx Client Error`** – The request was invalid (e.g., missing parameters, declined payment, authentication error).
-- **`5xx Server Error`** – A problem occurred on Stripe's end.
+* **`2xx Success`** – The request was successful.
+* **`4xx Client Error`** – The request was invalid (e.g., missing parameters, declined payment, authentication error).
+* **`5xx Server Error`** – A problem occurred on Stripe's end.
 
 ### HTTP Status Code Summary:
 | Status Code  | Meaning                      | Example Scenario                      |
@@ -75,7 +69,6 @@ The Stripe API follows standard HTTP status codes to indicate the success or fai
 | **500, 502, 503, 504** | Server Errors | An internal Stripe error occurred. |
 
 ### Example Error Response:
-
 If a required parameter is missing, the API returns an error like this:
 
 `{`
@@ -88,7 +81,6 @@ If a required parameter is missing, the API returns an error like this:
 `}`
 
 ### Troubleshooting Errors
-
 The Stripe client libraries include information on errors, and they will be referenced in the return code.
 
 Example:
@@ -96,7 +88,6 @@ Example:
 `# handling different kinds of errors.`
 
 ## **Example API Function: Retrieve Account Balance**
-
 The **Stripe Balance API** allows users to retrieve their account balance, including available and pending funds.
 
 #### Endpoint
@@ -131,20 +122,16 @@ The **Stripe Balance API** allows users to retrieve their account balance, inclu
 `}`
 
 ## Next Steps
-
 With a basic understanding of how to connect to the Stripe API, authenticate requests, and handle errors, here are some recommended next steps:  
-
-- **Explore Additional Endpoints** – Try using other API functions such as creating a charge, retrieving customer details, or handling refunds.  
-- **Test in a Development Environment** – Use Stripe's **Test Mode** before deploying live transactions.  
-- **Read the Official Documentation** – For more details, check the [Stripe API Documentation](https://stripe.com/docs/api).    
+* **Explore Additional Endpoints** – Try using other API functions such as creating a charge, retrieving customer details, or handling refunds.  
+* **Test in a Development Environment** – Use Stripe's **Test Mode** before deploying live transactions.  
+* **Read the Official Documentation** – For more details, check the [Stripe API Documentation](https://stripe.com/docs/api).    
 
 ## Additional Resources
-
 For further questions, refer to Stripe’s developer resources or API reference:  
-
-- [Stripe API Reference](https://stripe.com/docs/api) – Full API documentation  
-- [Stripe Developer Quickstart](https://stripe.com/docs/quickstart) – Get started with API integration  
-- [Testing with Postman](https://stripe.com/docs/api/postman) – Simulate API requests  
-- [Stripe Developer Community](https://support.stripe.com/) – Ask questions and find support  
+* [Stripe API Reference](https://stripe.com/docs/api) – Full API documentation  
+* [Stripe Developer Quickstart](https://stripe.com/docs/quickstart) – Get started with API integration  
+* [Testing with Postman](https://stripe.com/docs/api/postman) – Simulate API requests  
+* [Stripe Developer Community](https://support.stripe.com/) – Ask questions and find support  
 
 
