@@ -1,6 +1,20 @@
-This is the technical writing portfolio sample for E. Brooks
+# Sample Stripe API Documentation  
 
-# Sample Stripe API Documentation
+## About This Sample  
+
+This document serves as a **technical writing portfolio sample** for E. Brooks, demonstrating the ability to create clear and structured API documentation.  
+
+It provides an **overview of the Stripe API**, including:  
+- Authentication methods  
+- Error handling  
+- A sample API request for retrieving an account balance  
+
+This example follows best practices in API documentation, using standard formatting, code snippets, and explanations to ensure ease of use for developers. While this is a simplified guide, it reflects the approach used in real-world API documentation.  
+
+For official documentation, visit [Stripe API Docs](https://stripe.com/docs/api).  
+
+
+# **Sample Stripe API Documentation**
 
 ## Introduction to the Stripe API
 The Stripe API is a payment processing platform that enables businesses to handle online transactions securely and efficiently. It provides a seamless way to integrate payment services into websites and applications.
@@ -14,52 +28,64 @@ The Stripe API is a payment processing platform that enables businesses to handl
 * Test Mode for Safe Development – Provides a Test Mode to simulate transactions without affecting live data or financial networks.
 * Secure Authentication – Uses API keys for authentication in both Live and Test modes, ensuring secure access.
 
-## How to Connect to the Stripe API
-1. Create an Account
-* Register for an account on www.stripe.com 
-* Login to your Stripe Dashboard
-2. Base URL 
-* Connect to the Stripe API using https://api.stripe.com 
+## **How to Connect to the Stripe API**
 
-### Authentication
-Stripe API uses Bearer Token Authentication to authorize requests. You must include your API key in the request header.
+### 1. Create an Account
+- Register for an account on [Stripe](https://www.stripe.com).
+- Log in to your **Stripe Dashboard**.
 
-API Key Location:
-1. Log in to the Stripe Dashboard.
-2. Navigate to Developers > API Keys.
+### 2. Base URL
+All API requests should be sent to: https://api.stripe.com
+
+
+
+## **Authentication**
+
+Stripe API uses **Bearer Token Authentication** to authorize requests. You must include your API key in the request header.
+
+### API Key Location:
+1. Log in to the **Stripe Dashboard**.
+2. Navigate to **Developers > API Keys**.
 3. Copy either:
-* Publishable Key (used in frontend implementations)
-* Secret Key (used for backend requests in Test or Live mode)
+   - **Publishable Key** (used in frontend implementations)
+   - **Secret Key** (used for backend requests in Test or Live mode)
 
-Example API Request:
-To authenticate your request, include your Secret Key as a Bearer Token in the Authorization header.
-
-`curl https://api.stripe.com/v1/charges \`
-  `-u sk_test_51QxdoS06PvgbHcFL8HMIajoJVgbI3OjGXJ2qmHubdEvI8mRzmhaaONDqnIpafeXOVIyr1fJGtwPJAc2mkxYJ1mhF00UWRjxLMH:`
-`#` 
-
-_The colon prevents curl from asking for a password._
+To authenticate your request, include your **Secret Key** as a Bearer Token in the `Authorization` header.
 
 
-## Error Handling
+## **Error Handling**
+
 The Stripe API follows standard HTTP status codes to indicate the success or failure of a request:
 
-* `2xx Success` – The request was successful.
-* `4xx Failure` – The request was invalid (e.g., missing parameters, declined payment, authentication error).
-* `5xx Server Error` – A problem occurred on Stripe's end.
+- **`2xx Success`** – The request was successful.
+- **`4xx Client Error`** – The request was invalid (e.g., missing parameters, declined payment, authentication error).
+- **`5xx Server Error`** – A problem occurred on Stripe's end.
 
-In case of an error, Stripe returns a JSON response with an error message and code to help diagnose the issue.
+### HTTP Status Code Summary:
+| Status Code  | Meaning                      | Example Scenario                      |
+|-------------|-----------------------------|---------------------------------------|
+| **200 OK**  | Success                      | Request was processed successfully.  |
+| **400 Bad Request** | Client Error          | A required parameter is missing.  |
+| **401 Unauthorized** | Authentication Error | Invalid or missing API key.  |
+| **402 Payment Required** | Payment Error    | The card was declined.  |
+| **403 Forbidden** | Permission Error       | API key does not have access.  |
+| **404 Not Found** | Resource Error         | The requested object does not exist.  |
+| **409 Conflict** | Conflict                 | The request conflicts with another request.  |
+| **429 Too Many Requests** | Rate Limit Exceeded | Too many API calls in a short period. Consider exponential backoff. |
+| **500, 502, 503, 504** | Server Errors | An internal Stripe error occurred. |
 
-#### HTTP Status Code Summary
-* `200: OK` Process executed successfully.
-* `400: Bad Request` The request failed, often due to missing a required parameter.
-* `401: Unauthorized` Valid API Key is missing or incorrect.
-* `402: Request Failed` The request parameters were valid, but the request failed. Look at the additional notes.
-* `403: Forbidden` The API key is not permitted to perform the request.
-* `404: Not Found` The requested resource doesn’t exist.
-* `409: Conflict` The request conflicts with another request. Look at the additional notes.
-* `429: Too Many Requests` Too many requests to the API. 
-* `500, 502, 503, 504: Server Errors` Something went wrong on Stripe’s end. This is the rarest error code.
+### Example Error Response:
+
+If a required parameter is missing, the API returns an error like this:
+
+`{`
+  `"error": {`
+    `"type": "invalid_request_error",`
+    `"message": "Missing required param: amount",`
+    `"param": "amount",`
+    `"code": "parameter_missing"`
+  `}`
+`}`
 
 ### Troubleshooting Errors
 
@@ -69,22 +95,17 @@ Example:
 `# Select a client library to see examples of`
 `# handling different kinds of errors.`
 
-## Functionality
+## **Example API Function: Retrieve Account Balance**
 
-Stripe has many functionalities, including checking the available balance of a card used for a transaction.
+The **Stripe Balance API** allows users to retrieve their account balance, including available and pending funds.
 
-### Check the Balance of a Credit Card 
+#### Endpoint
 
-Use the Balance request to find the available credit card balance.
+`GET {{baseUrl}}/v1/balance`
 
-* `Get` operation is available only for this request.
-* End point for this operation:
+**Note:** This endpoint retrieves the balance of a **Stripe account**, not a credit card's available balance.
 
-`{{baseUrl}}/v1/balance`
-
-Responses will return standard code.
-
-#### Example Response Code `200: Ok`
+#### Example Response Code `200: Ok` Get Balance Function:
 
 `{`
   `"object": "balance",`
@@ -109,7 +130,7 @@ Responses will return standard code.
   `]`
 `}`
 
-## Next Steps 
+## Next Steps
 
 With a basic understanding of how to connect to the Stripe API, authenticate requests, and handle errors, here are some recommended next steps:  
 
@@ -125,7 +146,5 @@ For further questions, refer to Stripe’s developer resources or API reference:
 - [Stripe Developer Quickstart](https://stripe.com/docs/quickstart) – Get started with API integration  
 - [Testing with Postman](https://stripe.com/docs/api/postman) – Simulate API requests  
 - [Stripe Developer Community](https://support.stripe.com/) – Ask questions and find support  
-
-
 
 
