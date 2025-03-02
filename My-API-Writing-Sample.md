@@ -81,7 +81,7 @@ If a required parameter is missing, the API returns an error like this:
 `}`
 
 ### Troubleshooting Errors
-The Stripe client libraries include information on errors, and they will be referenced in the return code.
+The Stripe client libraries include information on errors, which will be referenced in the return code.
 
 Example:
 `# Select a client library to see examples of`
